@@ -17,11 +17,9 @@ public class Main extends ViaProxyPlugin {
 
     @EventHandler
     public void onViaProxyLoaded(final ViaProxyLoadedEvent event) {
-        if (!ViaProxy.getConfig().isProxyOnlineMode()) {
-            Logger.LOGGER.error("Proxy online mode is disabled, please enable it to use the whitelist plugin!");
-            Logger.LOGGER.error("Without online mode the whitelist plugin would be effectively useless");
-            Logger.LOGGER.error("Shutting down...");
-            System.exit(0);
+        if (WhitelistConfig.nameWhitelistEnabled && !ViaProxy.getConfig().isProxyOnlineMode()) {
+            Logger.LOGGER.warn("Proxy online mode is disabled while the name whitelist is enabled!");
+            Logger.LOGGER.warn("Player names can be spoofed. Consider enabling online mode or using the IP whitelist.");
         }
     }
 

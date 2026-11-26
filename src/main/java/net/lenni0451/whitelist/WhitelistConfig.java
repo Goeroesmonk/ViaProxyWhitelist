@@ -17,9 +17,25 @@ public class WhitelistConfig {
     @Description("The message that will be displayed when a player is not whitelisted")
     public static String kickMessage = "You are not whitelisted on this server!";
 
+    @Option("NameWhitelistEnabled")
+    @Description({"Whether the player name whitelist is enabled", "Without proxy online mode, names can be spoofed by anyone"})
+    public static boolean nameWhitelistEnabled = true;
+
     @Option("Whitelist")
     @Description("The list of players that are allowed to join the server")
     public static List<String> whitelist = List.of("Player1", "Player2");
+
+    @Option("IpWhitelistEnabled")
+    @Description("Whether the IP whitelist is enabled")
+    public static boolean ipWhitelistEnabled = false;
+
+    @Option("IpWhitelist")
+    @Description({"The list of IP addresses allowed to join the server", "Supports single addresses (IPv4/IPv6) and CIDR ranges (e.g. 192.168.0.0/16)"})
+    public static List<String> ipWhitelist = List.of("127.0.0.1", "::1");
+
+    @Option("RequireAll")
+    @Description({"If both whitelists are enabled:", "true = player must pass both, false = passing either one is enough"})
+    public static boolean requireAll = true;
 
     public static void load() {
         try {
